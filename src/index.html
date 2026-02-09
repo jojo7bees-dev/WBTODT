@@ -3,67 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إعدادات تطبيق الويب</title>
+    <title>WebToApp | محول المواقع الذكي</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
     <div class="container">
-        <h1>تحويل موقع إلى تطبيق</h1>
-        <p class="subtitle">حول أي موقع ويب إلى تطبيق سطح مكتب في ثوانٍ</p>
+        <header>
+            <h1>WebToApp</h1>
+            <p class="subtitle">حول أي موقع ويب إلى تطبيق سطح مكتب احترافي</p>
+        </header>
 
         <form id="settings-form">
-            <div class="form-group">
-                <label for="url">رابط الموقع (URL)</label>
-                <input type="url" id="url" placeholder="https://example.com" required>
-            </div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="url">
+                        <i data-lucide="link" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+                        رابط الموقع المستهدف
+                    </label>
+                    <input type="url" id="url" placeholder="https://app.yourwebsite.com" required>
+                </div>
 
-            <div class="form-group">
-                <label for="name">اسم التطبيق</label>
-                <input type="text" id="name" placeholder="مثلاً: تطبيق ماي ويب">
-            </div>
+                <div class="form-group full-width">
+                    <label for="name">
+                        <i data-lucide="type" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+                        اسم التطبيق
+                    </label>
+                    <input type="text" id="name" placeholder="مثلاً: لوحة تحكم المبيعات">
+                </div>
 
-            <div class="row">
-                <div class="form-group">
-                    <label for="userAgent">وكيل المستخدم (User Agent)</label>
+                <div class="form-group full-width">
+                    <label for="userAgent">
+                        <i data-lucide="monitor" style="width: 14px; height: 14px; vertical-align: middle;"></i>
+                        وضع التصفح (User Agent)
+                    </label>
                     <select id="userAgent">
-                        <option value="">تلقائي</option>
-                        <option value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36">Desktop (Chrome)</option>
-                        <option value="Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1">Mobile (iPhone)</option>
+                        <option value="">تلقائي (الأفضل لمعظم المواقع)</option>
+                        <option value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36">سطح المكتب (Chrome)</option>
+                        <option value="Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1">جوال (iPhone)</option>
                     </select>
                 </div>
             </div>
 
-            <div class="checkbox-group">
-                <label>
+            <div class="options-grid">
+                <label class="checkbox-card">
                     <input type="checkbox" id="darkMode">
-                    تفعيل الوضع الليلي
+                    <span>
+                        <strong>الوضع الداكن</strong><br>
+                        <small style="color: var(--text-muted)">تحسين الرؤية الليلية</small>
+                    </span>
                 </label>
-                <label>
+                <label class="checkbox-card">
                     <input type="checkbox" id="hideMenuBar">
-                    إخفاء شريط القوائم
+                    <span>
+                        <strong>واجهة نظيفة</strong><br>
+                        <small style="color: var(--text-muted)">إخفاء شريط القوائم</small>
+                    </span>
                 </label>
             </div>
 
             <div class="advanced-section">
-                <h3>إعدادات متقدمة</h3>
-                <div class="form-group">
-                    <label for="customCSS">CSS مخصص</label>
-                    <textarea id="customCSS" rows="4" placeholder="body { background: #000; }"></textarea>
+                <h3>
+                    <i data-lucide="settings-2"></i>
+                    تخصيصات المطورين
+                </h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="customCSS">CSS مخصص</label>
+                        <textarea id="customCSS" rows="3" placeholder="/* حقن أنماط CSS */"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customJS">JavaScript مخصص</label>
+                        <textarea id="customJS" rows="3" placeholder="// حقن كود برمجى"></textarea>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="customJS">JavaScript مخصص</label>
-                    <textarea id="customJS" rows="4" placeholder="console.log('Hello World');"></textarea>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i data-lucide="shield-check"></i>
+                    <span>آمن وخاص</span>
+                </div>
+                <div class="feature-item">
+                    <i data-lucide="zap"></i>
+                    <span>أداء فائق</span>
+                </div>
+                <div class="feature-item">
+                    <i data-lucide="layout"></i>
+                    <span>قابل للتخصيص</span>
                 </div>
             </div>
 
             <div class="actions">
-                <button type="button" id="cancel-btn" class="btn-secondary" style="display: none;">إلغاء</button>
-                <button type="submit" class="btn-primary">حفظ وتشغيل</button>
-                <button type="button" id="clear-cache-btn" class="btn-secondary">مسح التخزين المؤقت</button>
-                <button type="button" id="reset-btn" class="btn-danger">إعادة تعيين</button>
+                <button type="button" id="cancel-btn" class="btn-secondary" style="display: none;">
+                    <i data-lucide="x"></i>
+                    إلغاء
+                </button>
+                <button type="submit" class="btn-primary">
+                    <i data-lucide="zap"></i>
+                    حفظ وتشغيل التطبيق
+                </button>
+                <button type="button" id="clear-cache-btn" class="btn-secondary" title="مسح التخزين المؤقت">
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+                <button type="button" id="reset-btn" class="btn-danger" title="إعادة تعيين المصنع">
+                    <i data-lucide="trash-2"></i>
+                </button>
             </div>
         </form>
     </div>
+
+    <div id="toast"></div>
+
     <script src="renderer.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
